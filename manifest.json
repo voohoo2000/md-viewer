@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Local Markdown Viewer",
+  "description": "Open local Markdown files and render them in Edge or Chrome.",
+  "version": "0.1.0",
+  "action": {
+    "default_title": "Open Markdown",
+    "default_popup": "popup.html"
+  },
+  "host_permissions": [
+    "file:///*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "file:///*"
+      ],
+      "js": [
+        "markdown.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "viewer.css"
+      ],
+      "matches": [
+        "file:///*"
+      ]
+    }
+  ]
+}

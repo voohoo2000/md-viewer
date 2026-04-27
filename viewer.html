@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Markdown Viewer</title>
+    <link rel="stylesheet" href="viewer.css">
+  </head>
+  <body>
+    <main class="lmv-shell">
+      <header class="lmv-header">
+        <div>
+          <p class="lmv-kicker">Local Markdown</p>
+          <h1 id="fileTitle">Markdown Viewer</h1>
+        </div>
+        <label class="lmv-file-button">
+          <input id="fileInput" type="file" accept=".md,.markdown,.mdown,.mkd,text/markdown,text/plain">
+          Open
+        </label>
+      </header>
+      <article id="rendered" class="lmv-markdown lmv-empty">
+        <h2>打开一个 Markdown 文件</h2>
+        <p>点击右上角的 Open，选择本地 .md 文件后会在这里显示渲染结果。</p>
+      </article>
+    </main>
+    <script src="markdown.js"></script>
+    <script src="viewer.js"></script>
+  </body>
+</html>
