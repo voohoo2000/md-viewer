@@ -17,7 +17,21 @@
 - 打开这个 `sample.md`
 
 1. 第一步
+   ```js
+   function greet(name) {
+     return `Hello, ${name}!`;
+   }
+
+   console.log(greet("Markdown"));
+   ```
 2. 第二步
+   ```js
+   function greet(name) {
+     return `Hello, ${name}!`;
+   }
+
+   console.log(greet("Markdown"));
+   ```
 3. 第三步
 
 ## 代码块

@@ -171,6 +171,37 @@ body {
   padding: 0;
 }
 
+.lmv-token-comment {
+  color: #8ea0b8;
+  font-style: italic;
+}
+
+.lmv-token-keyword,
+.lmv-token-tag {
+  color: #7dd3fc;
+}
+
+.lmv-token-string {
+  color: #86efac;
+}
+
+.lmv-token-number {
+  color: #fbbf24;
+}
+
+.lmv-token-function {
+  color: #c4b5fd;
+}
+
+.lmv-token-property,
+.lmv-token-attr {
+  color: #f9a8d4;
+}
+
+.lmv-token-punctuation {
+  color: #cbd5e1;
+}
+
 .lmv-markdown blockquote {
   border-left: 4px solid var(--accent);
   color: #475467;

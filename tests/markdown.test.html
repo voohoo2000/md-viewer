@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Markdown Renderer Tests</title>
+  </head>
+  <body>
+    <pre id="results">Running...</pre>
+    <script src="../markdown.js"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        const tests = [
+          {
+            name: "ordered list with indented fenced code keeps the code inside the first item",
+            input: [
+              "1. First",
+              "   ```js",
+              "   console.log(\"one\");",
+              "   ```",
+              "2. Second"
+            ].join("\n"),
+            expected: [
+              "<ol><li><p>First</p>",
+              "<pre><code class=\"language-js\">console<span class=\"lmv-token-punctuation\">.</span><span class=\"lmv-token-function\">log</span><span class=\"lmv-token-punctuation\">(</span><span class=\"lmv-token-string\">&quot;one&quot;</span><span class=\"lmv-token-punctuation\">)</span><span class=\"lmv-token-punctuation\">;</span></code></pre></li><li>Second</li></ol>"
+            ].join("\n")
+          },
+          {
+            name: "non-standard ordered marker without whitespace is not parsed as a list item",
+            input: [
+              "1. First",
+              "```",
+              "code",
+              "```",
+              "2.Second"
+            ].join("\n"),
+            expected: [
+              "<ol><li>First</li></ol>",
+              "<pre><code>code</code></pre>",
+              "<p>2.Second</p>"
+            ].join("\n")
+          },
+          {
+            name: "ordered list preserves an explicit start number",
+            input: "3. Third",
+            expected: "<ol start=\"3\"><li>Third</li></ol>"
+          },
+          {
+            name: "basic table rendering still works",
+            input: [
+              "| A | B |",
+              "| --- | --- |",
+              "| `x` | **y** |"
+            ].join("\n"),
+            expected: "<table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td><code>x</code></td><td><strong>y</strong></td></tr></tbody></table>"
+          },
+          {
+            name: "up to three leading spaces before a fenced block are allowed",
+            input: [
+              "   ```text",
+              "   kept",
+              "   ```"
+            ].join("\n"),
+            expected: "<pre><code class=\"language-text\">kept</code></pre>"
+          },
+          {
+            name: "a heading after a blank line does not get swallowed by the previous list item",
+            input: [
+              "1. Item",
+              "",
+              "## Next"
+            ].join("\n"),
+            expected: "<ol><li>Item</li></ol>\n<h2 id=\"next\">Next</h2>"
+          },
+          {
+            name: "nested list items are rendered inside their parent list item",
+            input: [
+              "1. Parent",
+              "   - Child"
+            ].join("\n"),
+            expected: "<ol><li><p>Parent</p>\n<ul><li>Child</li></ul></li></ol>"
+          },
+          {
+            name: "lazy paragraph continuation inside a list item is kept in the item",
+            input: [
+              "1. First line",
+              "continued line",
+              "2. Second"
+            ].join("\n"),
+            expected: "<ol><li>First line continued line</li><li>Second</li></ol>"
+          },
+          {
+            name: "tilde fences and info strings use the first info word as the language",
+            input: [
+              "~~~python title=\"demo\"",
+              "print(1)",
+              "~~~"
+            ].join("\n"),
+            expected: "<pre><code class=\"language-python\"><span class=\"lmv-token-function\">print</span><span class=\"lmv-token-punctuation\">(</span><span class=\"lmv-token-number\">1</span><span class=\"lmv-token-punctuation\">)</span></code></pre>"
+          },
+          {
+            name: "unsupported fenced languages are escaped but not highlighted",
+            input: [
+              "```md",
+              "![Alt](./image.png)",
+              "```"
+            ].join("\n"),
+            expected: "<pre><code class=\"language-md\">![Alt](./image.png)</code></pre>"
+          }
+        ];
+
+        const failures = [];
+
+        tests.forEach((test) => {
+          const actual = window.LocalMarkdown.render(test.input);
+          if (actual !== test.expected) {
+            failures.push([
+              test.name,
+              "Expected:",
+              test.expected,
+              "Actual:",
+              actual
+            ].join("\n"));
+          }
+        });
+
+        const results = document.getElementById("results");
+        if (failures.length) {
+          document.body.dataset.status = "fail";
+          results.textContent = failures.join("\n\n---\n\n");
+          return;
+        }
+
+        document.body.dataset.status = "pass";
+        results.textContent = `PASS ${tests.length} tests`;
+      })();
+    </script>
+  </body>
+</html>
